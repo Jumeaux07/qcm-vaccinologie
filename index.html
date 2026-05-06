@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QCM – Vaccinologie : Types, Production & Évaluation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-emerald-50 to-teal-100 min-h-screen py-8 px-4">
+  <div class="max-w-2xl mx-auto" id="app"></div>
+
+  <script>
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    const questions = [
+      {
+        part: "Partie 1 – Histoire & Fondements",
+        text: "Qui est considéré comme le pionnier de la vaccination moderne en 1798 ?",
+        options: ["Louis Pasteur", "Edward Jenner", "Jonas Salk", "Albert Sabin"],
+        correct: "B",
+        justification: "Jenner 1798 : il utilise le cowpox (variole de la vache) pour protéger contre la variole humaine."
+      },
+      {
+        part: "Partie 1 – Histoire & Fondements",
+        text: "Le mot « vaccin » vient du latin vacca qui signifie :",
+        options: ["Vache", "Virus", "Protection", "Antigène"],
+        correct: "A",
+        justification: "Vacca = vache en latin, en référence au cowpox utilisé par Jenner."
+      },
+      {
+        part: "Partie 1 – Histoire & Fondements",
+        text: "Quelle est la date officielle d'éradication de la variole (dernier cas connu) ?",
+        options: ["26 octobre 1967", "26 octobre 1977", "26 octobre 1980", "26 octobre 1974"],
+        correct: "B",
+        justification: "Le dernier cas naturel de variole est survenu le 26 octobre 1977 en Somalie."
+      },
+      {
+        part: "Partie 2 – Types de vaccins",
+        text: "Le vaccin BCG est un vaccin bactérien de type :",
+        options: [
+          "Toxoïde",
+          "Cellules complètes inactivées",
+          "Cellules complètes atténuées (vivant)",
+          "Polysaccharidique conjugué"
+        ],
+        correct: "C",
+        justification: "BCG = Bacille de Calmette et Guérin, souche vivante atténuée de Mycobacterium bovis."
+      },
+      {
+        part: "Partie 2 – Types de vaccins",
+        text: "Parmi les vaccins suivants, lequel est un vaccin vivant atténué ?",
+        options: [
+          "VPI (vaccin polio inactivé)",
+          "Hépatite A",
+          "ROR",
+          "Hépatite B recombinant"
+        ],
+        correct: "C",
+        justification: "ROR (Rougeole-Oreillons-Rubéole) est un vaccin vivant atténué trivalent."
+      },
+      {
+        part: "Partie 2 – Types de vaccins",
+        text: "Quelle est la principale différence entre les vaccins polysaccharidiques (PS) et les PS conjugués ?",
+        options: [
+          "Les PS conjugués sont T-indépendants",
+          "Les PS simples induisent une meilleure mémoire immunitaire",
+          "Les PS conjugués sont immunogènes dès 6 semaines et activent lymphocytes B et T",
+          "Les PS simples peuvent être administrés aux enfants de moins de 2 ans avec efficacité"
+        ],
+        correct: "C",
+        justification: "Les PS conjugués à une protéine porteuse deviennent T-dépendants : réponse mémoire, efficaces dès 6 semaines."
+      },
+      {
+        part: "Partie 2 – Types de vaccins",
+        text: "Le vaccin recombinant contre l'hépatite B utilise comme système d'expression :",
+        options: [
+          "Des cellules Vero issues du rein de singe",
+          "Des cellules de levure Saccharomyces",
+          "Des adénovirus modifiés",
+          "Des nanoparticules lipidiques"
+        ],
+        correct: "B",
+        justification: "L'antigène HBs est produit par Saccharomyces cerevisiae (levure de boulanger/bière)."
+      },
+      {
+        part: "Partie 3 – Production & COVID-19",
+        text: "Le vaccin Sinopharm (BBIBP-CorV) contre le COVID-19 appartient à la catégorie :",
+        options: [
+          "Vaccin ARNm",
+          "Vaccin vecteur adénoviral",
+          "Vaccin à virus inactivé",
+          "Vaccin sous-unitaire recombinant"
+        ],
+        correct: "C",
+        justification: "Sinopharm utilise le SARS-CoV-2 entier inactivé, approche vaccinale traditionnelle."
+      },
+      {
+        part: "Partie 3 – Production & COVID-19",
+        text: "Quelle molécule est utilisée pour inactiver le virus dans la production du vaccin Sinopharm ?",
+        options: [
+          "Formaldéhyde",
+          "Bêta-propiolactone",
+          "Glutaraldéhyde",
+          "Hydroxyde d'aluminium"
+        ],
+        correct: "B",
+        justification: "La bêta-propiolactone inactive le virus en deux étapes dans la production de Sinopharm."
+      },
+      {
+        part: "Partie 3 – Production & COVID-19",
+        text: "Les vaccins ARNm (Pfizer/Moderna) contiennent :",
+        options: [
+          "Le virus SARS-CoV-2 vivant atténué",
+          "L'ARNm encapsulé dans des nanoparticules lipidiques",
+          "L'ADN du virus sous forme de plasmide",
+          "La protéine Spike purifiée directement"
+        ],
+        correct: "B",
+        justification: "L'ARNm codant la protéine Spike est protégé et délivré par des nanoparticules lipidiques (LNP)."
+      },
+      {
+        part: "Partie 3 – Production & COVID-19",
+        text: "Pourquoi l'ARNm ne peut-il pas s'intégrer dans le génome humain ?",
+        options: [
+          "Il est détruit avant d'atteindre le noyau",
+          "Il nécessite une rétrotranscription qui n'est pas spontanée dans la cellule",
+          "Il est trop volumineux pour entrer dans le noyau",
+          "Les cellules humaines ne possèdent pas de ribosome compatible"
+        ],
+        correct: "B",
+        justification: "L'intégration nécessiterait une rétrotranscriptase (ARN → ADN), enzyme absente des cellules humaines normales."
+      },
+      {
+        part: "Partie 3 – Production & COVID-19",
+        text: "Le vaccin AstraZeneca (ChAdOx1 nCoV-19) utilise comme vecteur :",
+        options: [
+          "Un adénovirus humain de type 26",
+          "Le virus de la stomatite vésiculaire (rVSV)",
+          "Un adénovirus de chimpanzé modifié",
+          "Un poxvirus atténué"
+        ],
+        correct: "C",
+        justification: "ChAdOx1 = Chimpanzee Adenovirus Oxford 1, adénovirus de chimpanzé rendu non réplicatif."
+      },
+      {
+        part: "Partie 4 – Administration & Calendrier vaccinal",
+        text: "Quelle est la règle d'intervalle entre 2 vaccins vivants atténués administrés séparément ?",
+        options: [
+          "Aucun intervalle requis",
+          "2 semaines minimum",
+          "4 semaines minimum",
+          "3 mois minimum"
+        ],
+        correct: "C",
+        justification: "2 vaccins vivants non simultanés doivent être séparés d'au moins 4 semaines pour éviter une interférence."
+      },
+      {
+        part: "Partie 4 – Administration & Calendrier vaccinal",
+        text: "Un vaccin « DTC-HepB/Hib » protège contre combien de maladies ?",
+        options: ["3", "4", "5", "6"],
+        correct: "C",
+        justification: "D (diphtérie) + T (tétanos) + C (coqueluche) + HepB (hépatite B) + Hib = 5 maladies."
+      },
+      {
+        part: "Partie 2 – Types de vaccins",
+        text: "Le terme « toxoïde » désigne :",
+        options: [
+          "Une bactérie entière inactivée",
+          "Une toxine inactivée conservant ses déterminants antigéniques",
+          "Un polysaccharide capsulaire conjugué",
+          "Un virus atténué par passages en culture"
+        ],
+        correct: "B",
+        justification: "Toxoïde = anatoxine : toxine traitée (formol/chaleur) pour perdre sa toxicité mais garder son immunogénicité."
+      },
+      {
+        part: "Partie 2 – Types de vaccins",
+        text: "Parmi les avantages des vaccins vivants atténués, on retrouve :",
+        options: [
+          "Absence de risque de retour à la virulence",
+          "Peuvent être utilisés chez les immunodéprimés sans risque",
+          "Mémoire immunitaire à long terme avec peu de rappels",
+          "Capacité de production illimitée"
+        ],
+        correct: "C",
+        justification: "Les vaccins vivants induisent une réponse proche de l'infection naturelle : mémoire durable, peu de rappels."
+      },
+      {
+        part: "Partie 4 – Administration & Calendrier vaccinal",
+        text: "Quelle est la voie d'administration du BCG ?",
+        options: ["Sous-cutanée", "Intramusculaire", "Intradermique", "Orale"],
+        correct: "C",
+        justification: "Le BCG est administré par voie intradermique stricte (face antérieure du bras gauche)."
+      },
+      {
+        part: "Partie 1 – Histoire & Fondements",
+        text: "Le PEV (Programme Élargi de Vaccination) a été lancé par l'OMS en :",
+        options: ["1967", "1974", "1979", "1981"],
+        correct: "B",
+        justification: "Le PEV a été lancé par l'OMS en 1974 pour généraliser la vaccination à l'échelle mondiale."
+      },
+      {
+        part: "Partie 5 – Évaluation des vaccins",
+        text: "Parmi les vaccins COVID-19 suivants, lequel a l'efficacité la plus élevée selon le cours ?",
+        options: [
+          "AstraZeneca/Oxford (70%)",
+          "Spoutnik V (92%)",
+          "Moderna (94,5%)",
+          "Pfizer/BioNTech (95%)"
+        ],
+        correct: "D",
+        justification: "Pfizer/BioNTech affiche 95% d'efficacité dans les essais de phase 3."
+      },
+      {
+        part: "Partie 4 – Administration & Calendrier vaccinal",
+        text: "Lequel de ces énoncés sur les associations vaccinales combinées est FAUX ?",
+        options: [
+          "Elles simplifient le calendrier vaccinal",
+          "Elles améliorent la couverture vaccinale",
+          "Les associations extemporanées sont recommandées",
+          "Elles réduisent le nombre d'injections"
+        ],
+        correct: "C",
+        justification: "Les associations extemporanées (mélanger soi-même les vaccins) sont à éviter : risque d'incompatibilité et perte d'efficacité."
+      }
+    ];
+
+    let currentIndex = 0;
+    let selected = '';
+    let validated = false;
+    let score = 0;
+    let results = new Array(questions.length).fill(null);
+
+    function optionClass(letter) {
+      const isSel = selected === letter;
+      const isCorrect = questions[currentIndex].correct === letter;
+      if (!validated) {
+        return isSel
+          ? 'border-2 border-teal-500 bg-teal-50'
+          : 'border-2 border-gray-200 hover:border-teal-300 cursor-pointer';
+      }
+      if (isCorrect)      return 'border-2 border-green-500 bg-green-50 cursor-default';
+      if (isSel)          return 'border-2 border-red-400 bg-red-50 cursor-default';
+      return 'border-2 border-gray-100 opacity-50 cursor-default';
+    }
+
+    function badgeClass(letter) {
+      const isSel = selected === letter;
+      const isCorrect = questions[currentIndex].correct === letter;
+      if (validated && isCorrect) return 'bg-green-600 text-white';
+      if (validated && isSel)     return 'bg-red-500 text-white';
+      if (!validated && isSel)    return 'bg-teal-600 text-white';
+      return 'bg-gray-100 text-gray-500';
+    }
+
+    function badgeIcon(letter) {
+      const isSel = selected === letter;
+      const isCorrect = questions[currentIndex].correct === letter;
+      if (validated && isCorrect)        return '✓';
+      if (validated && isSel && !isCorrect) return '✗';
+      return letter;
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      const progress = (currentIndex / questions.length) * 100;
+
+      const optionsHTML = LETTERS.map((letter, i) => `
+        <div class="flex items-center gap-3 p-4 rounded-xl ${optionClass(letter)} transition-all duration-200 mb-3 select-none"
+             onclick="pickOption('${letter}')">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-200 ${badgeClass(letter)}">
+            ${badgeIcon(letter)}
+          </div>
+          <span class="text-gray-700 text-sm leading-relaxed">${q.options[i]}</span>
+        </div>`).join('');
+
+      let feedbackHTML = '';
+      if (validated) {
+        const ok = results[currentIndex];
+        feedbackHTML = `
+          <div class="bg-white rounded-2xl shadow-md p-5 mb-4 border-l-4 ${ok ? 'border-green-500' : 'border-red-400'}">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="font-bold ${ok ? 'text-green-600' : 'text-red-500'}">${ok ? '✓ Bonne réponse !' : '✗ Incorrect'}</span>
+              ${!ok ? `<span class="text-gray-500 text-sm">— Réponse correcte : <strong>${q.correct}</strong></span>` : ''}
+            </div>
+            <p class="text-gray-600 text-sm leading-relaxed">${q.justification}</p>
+          </div>`;
+      }
+
+      const btnLabel = currentIndex + 1 < questions.length ? 'Question suivante →' : 'Voir les résultats';
+
+      document.getElementById('app').innerHTML = `
+        <div class="bg-white rounded-2xl shadow-md p-5 mb-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-teal-600 uppercase tracking-wide truncate mr-2">${q.part}</span>
+            <span class="text-sm text-gray-400 font-medium whitespace-nowrap">${currentIndex + 1} / ${questions.length}</span>
+          </div>
+          <div class="w-full bg-gray-100 rounded-full h-2.5 mb-3 overflow-hidden">
+            <div class="bg-teal-500 h-2.5 rounded-full transition-all duration-500" style="width:${progress}%"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-gray-600">
+              Score : <span class="font-bold text-teal-700">${score}</span><span class="text-gray-400"> / ${currentIndex}</span>
+            </span>
+            <button onclick="confirmReset()" class="text-xs text-gray-400 hover:text-red-500 transition-colors underline">Recommencer</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-md p-6 mb-4">
+          <h2 class="text-base font-semibold text-gray-800 mb-1 leading-snug">Q${currentIndex + 1}. ${q.text}</h2>
+          <p class="text-xs text-gray-400 italic mb-5">Une seule bonne réponse</p>
+          ${optionsHTML}
+        </div>
+
+        ${feedbackHTML}
+
+        ${!validated
+          ? `<button onclick="validate()" ${!selected ? 'disabled' : ''}
+               class="w-full py-3 bg-teal-600 text-white rounded-xl font-semibold hover:bg-teal-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200">
+               Valider
+             </button>`
+          : `<button onclick="next()"
+               class="w-full py-3 bg-teal-600 text-white rounded-xl font-semibold hover:bg-teal-700 transition-all duration-200">
+               ${btnLabel}
+             </button>`
+        }`;
+    }
+
+    function renderResults() {
+      const percent = Math.round((score / questions.length) * 100);
+      let grade, gradeColor, gradeBg, barColor;
+      if (score >= 18)      { grade = "Excellent";       gradeColor = "text-green-700";  gradeBg = "bg-green-100";  barColor = "bg-green-500"; }
+      else if (score >= 14) { grade = "Bien";            gradeColor = "text-teal-700";   gradeBg = "bg-teal-100";   barColor = "bg-teal-500"; }
+      else if (score >= 10) { grade = "À retravailler";  gradeColor = "text-yellow-700"; gradeBg = "bg-yellow-100"; barColor = "bg-yellow-500"; }
+      else                  { grade = "Relire le cours"; gradeColor = "text-red-700";    gradeBg = "bg-red-100";    barColor = "bg-red-400"; }
+
+      const gridHTML = results.map((r, i) => `
+        <div class="rounded-xl p-2 text-center ${r ? 'bg-green-100' : 'bg-red-100'}">
+          <div class="text-gray-400 text-xs">Q${i + 1}</div>
+          <div class="text-sm font-bold ${r ? 'text-green-700' : 'text-red-500'}">${r ? '✓' : '✗'}</div>
+        </div>`).join('');
+
+      document.getElementById('app').innerHTML = `
+        <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+          <div class="text-5xl mb-3">🏆</div>
+          <h1 class="text-2xl font-bold text-gray-800 mb-1">Quiz terminé !</h1>
+          <p class="text-gray-400 text-sm mb-6">QCM – Vaccinologie : Types, Production & Évaluation</p>
+
+          <div class="text-6xl font-bold text-teal-600 mb-2">
+            ${score}<span class="text-2xl text-gray-300"> / ${questions.length}</span>
+          </div>
+          <span class="inline-block px-4 py-1 rounded-full text-sm font-semibold ${gradeColor} ${gradeBg} mb-6">${grade}</span>
+
+          <div class="w-full bg-gray-100 rounded-full h-3 mb-8 overflow-hidden">
+            <div class="${barColor} h-3 rounded-full transition-all duration-700" style="width:${percent}%"></div>
+          </div>
+
+          <div class="grid grid-cols-5 gap-2 mb-6">
+            ${gridHTML}
+          </div>
+
+          <p class="text-xs text-gray-400 mb-6">
+            18-20 = Excellent &nbsp;|&nbsp; 14-17 = Bien &nbsp;|&nbsp; 10-13 = À retravailler &nbsp;|&nbsp; &lt;10 = Relire le cours
+          </p>
+
+          <button onclick="reset()" class="px-8 py-3 bg-teal-600 text-white rounded-xl font-semibold hover:bg-teal-700 transition-all duration-200">
+            Recommencer
+          </button>
+        </div>`;
+    }
+
+    function pickOption(letter) {
+      if (validated) return;
+      selected = (selected === letter) ? '' : letter;
+      renderQuestion();
+    }
+
+    function validate() {
+      if (!selected) return;
+      const ok = selected === questions[currentIndex].correct;
+      if (ok) score++;
+      results[currentIndex] = ok;
+      validated = true;
+      renderQuestion();
+    }
+
+    function next() {
+      currentIndex++;
+      selected = '';
+      validated = false;
+      if (currentIndex >= questions.length) renderResults();
+      else renderQuestion();
+    }
+
+    function confirmReset() {
+      if (confirm('Recommencer le quiz depuis le début ?')) reset();
+    }
+
+    function reset() {
+      currentIndex = 0;
+      selected = '';
+      validated = false;
+      score = 0;
+      results = new Array(questions.length).fill(null);
+      renderQuestion();
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
